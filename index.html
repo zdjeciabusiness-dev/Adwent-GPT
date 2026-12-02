@@ -36,10 +36,128 @@ button{font:inherit;cursor:pointer;border:0;border-radius:13px;padding:13px 16px
 footer{text-align:center;color:#8b958e;font-size:11px;padding:16px}
 dialog{border:0;border-radius:20px;max-width:440px;width:calc(100% - 28px);padding:22px;box-shadow:0 20px 70px #0004;color:var(--ink)}dialog::backdrop{background:#10231f99}dialog h2{margin-bottom:10px}
 @media(min-width:650px){.panel{padding:22px}.stats{gap:14px}.stat{padding:15px}}
+
+/* DODATKOWY ŚWIĄTECZNY WYGLĄD */
+:root{
+ --pine:#123b32;
+ --pine2:#1d5948;
+ --red:#a83d43;
+ --gold:#dfb85f;
+ --cream:#fffaf0;
+ --paper:#fffdf8;
+ --ink:#24332e;
+ --muted:#75817b;
+ --line:#e9e1d3;
+ --green:#287d59;
+ --shadow:0 12px 35px #153d3020;
+}
+body{
+ background:
+  radial-gradient(circle at 8% 5%,#e1eee3 0,transparent 28%),
+  radial-gradient(circle at 95% 18%,#f4e5df 0,transparent 24%),
+  linear-gradient(145deg,#faf5e9,#f1eee5);
+}
+header{
+ background:
+  radial-gradient(circle at 88% 18%,#ffffff12 0 2px,transparent 3px),
+  radial-gradient(circle at 75% 65%,#ffffff10 0 3px,transparent 4px),
+  linear-gradient(135deg,#102f29 0%,#174b3e 58%,#28614d 100%);
+ border-bottom:4px solid #d8b45d;
+}
+header:before{
+ content:"✦  ❄  ✧  ❄  ✦";
+ position:absolute;left:18px;bottom:10px;
+ color:#ffffff38;font-size:17px;letter-spacing:7px;
+ pointer-events:none;
+}
+header:after{
+ content:"❄  ✧  ❄";
+ right:12px;top:14px;color:#ffffff55;
+ font-size:26px;letter-spacing:8px;
+}
+.topline{color:#f0d99d;font-weight:850}
+h1{text-shadow:0 2px 12px #071e1933}
+.stat,.panel{
+ border-color:#e8dfce;
+ box-shadow:0 10px 28px #173c3014,0 2px 5px #173c3008;
+}
+.stat{border-top:3px solid #d8b45d}
+.stat b{color:#17483b}
+.panel{
+ position:relative;
+ overflow:hidden;
+}
+.panel:before{
+ content:"";
+ position:absolute;left:0;top:0;bottom:0;width:3px;
+ background:linear-gradient(#d9b75f,#a83d43);
+ opacity:.72;
+}
+h2{color:#17483b}
+button{border-radius:14px}
+button:focus-visible{
+ outline:3px solid #dfb85f;
+ outline-offset:3px;
+}
+.primary{
+ background:linear-gradient(135deg,#123b32,#23634e);
+ box-shadow:0 6px 15px #123c352e;
+}
+.primary:hover:not(:disabled){filter:brightness(1.08)}
+.secondary{
+ background:#edf3ec;color:#17483b;border-color:#d6e3d6;
+}
+.gold{
+ background:linear-gradient(135deg,#f8efd9,#f1dfb8);
+ color:#70501c;border-color:#e5d1a5;
+}
+.danger{background:#fbefed;color:#96383e;border-color:#efd3d0}
+.category{
+ background:#e9f1e8;color:#17483b;
+ border:1px solid #d7e5d6;
+}
+.categoryhead h3{color:#17483b}
+.taskrow{border-bottom-color:#eee6d9}
+.taskrow.used{opacity:.55}
+.taskid{color:#1b5947}
+.taskcode{color:#17483b;text-shadow:0 3px 0 #e7eee5}
+.check{color:#2c865d}
+.notice{
+ background:#fff6e4;border-color:#ead8ae;color:#614b24;
+}
+.result{
+ background:linear-gradient(135deg,#edf6ee,#f5f8ef);
+ border-color:#d3e6d5;color:#24563c;
+}
+.progress{background:#eee8db}
+.progress span{background:linear-gradient(90deg,#c59b43,#efd58a)}
+.daypill{
+ background:#f7edd7;color:#75551d;
+ border:1px solid #ead8b2;
+}
+.spinner{
+ border-color:#e8e4d9;border-top-color:#a83d43;
+}
+.toast{background:#173f35;border:1px solid #d5b45f}
+dialog{
+ border:1px solid #e8d9b8;
+ background:#fffdf8;
+}
+dialog h2{color:#17483b}
+footer{color:#7d8981}
+@keyframes softAppear{
+ from{opacity:0;transform:translateY(5px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.panel:not(.hidden){animation:softAppear .22s ease-out}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="topline">❄ grudniowy projekt rozwoju ❄</div><h1>Małe rozmowy.<br>Większa swoboda.</h1><p>25 dni ćwiczenia kontaktu z ludźmi, rozmów i budowania zdrowych relacji. Bez presji na konkretny rezultat.</p></div></header>
+<header><div class="wrap"><div class="topline">🎄 GRUDNIOWY KALENDARZ 2026 🎄</div><h1>25 dni.<br>25 małych kroków.</h1><p>Świąteczny trening swobody w rozmowach, kontaktach z ludźmi i budowaniu zdrowych relacji. Bez presji na konkretny rezultat.</p></div></header>
 <main class="wrap">
 <div class="stats">
  <div class="stat"><b id="points">105</b><span>PUNKTY</span></div>
