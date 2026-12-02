@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123c35">
+<meta name="description" content="Świąteczny trening umiejętności społecznych – 3–27 grudnia">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>Grudniowe wyzwanie</title>
+<style>
+:root{--pine:#123c35;--pine2:#1d5a4c;--red:#a83d43;--gold:#e5bd69;--cream:#fffaf0;--paper:#fffdf8;--ink:#24332e;--muted:#75817b;--line:#e9e1d3;--green:#287d59;--shadow:0 12px 35px #153d3020}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#e9f1e8,transparent 35%),linear-gradient(145deg,#f8f2e7,#f3eee4);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+header{background:linear-gradient(135deg,var(--pine),#245d4e);color:white;padding:22px 18px 30px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+header:after{content:"✦  ❄  ✧  ❄  ✦";position:absolute;right:10px;top:15px;color:#ffffff42;font-size:25px;letter-spacing:8px}
+.wrap{max-width:760px;margin:auto;padding:0 16px 36px}.topline{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#d9e8dc;font-weight:700}
+h1{font-size:clamp(27px,6vw,38px);line-height:1.08;margin:10px 0 8px}header p{margin:0;color:#e3eee6;font-size:14px;max-width:500px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:-17px 0 18px;position:relative}
+.stat{background:var(--paper);border:1px solid #eee6d9;border-radius:16px;padding:13px 10px;box-shadow:var(--shadow);text-align:center}.stat b{display:block;font-size:24px;color:var(--pine)}.stat span{font-size:11px;color:var(--muted);font-weight:650}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;box-shadow:var(--shadow)}
+h2{font-size:20px;margin:0 0 7px;color:var(--pine)}h3{font-size:16px;margin:0 0 8px}.sub{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 14px}
+button{font:inherit;cursor:pointer;border:0;border-radius:13px;padding:13px 16px;font-weight:750;transition:.15s}button:active{transform:scale(.985)}button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:var(--pine);color:white;width:100%;box-shadow:0 6px 15px #123c3525}.secondary{background:#edf3ed;color:var(--pine);border:1px solid #dce8dd}.danger{background:#fbefed;color:#9b393e;border:1px solid #f0d7d4}.gold{background:#f7edda;color:#76551d;border:1px solid #ead8b4}
+.actions{display:grid;gap:9px}.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1}
+.hidden{display:none!important}.progress{height:7px;background:#eee9df;border-radius:99px;overflow:hidden;margin:12px 0 18px}.progress span{display:block;height:100%;background:var(--gold);width:0;transition:width .25s}
+.choice{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fff}.choice input{margin-top:4px;accent-color:var(--pine);width:17px;height:17px}.choice label{font-size:14px;line-height:1.4;flex:1;cursor:pointer}
+.taskcode{font-size:clamp(52px,13vw,76px);font-weight:900;color:var(--pine);letter-spacing:-3px;line-height:1}.check{color:var(--green);font-size:32px;vertical-align:middle}.tasktext{font-size:16px;line-height:1.6;margin:13px 0 16px}
+.category{display:inline-block;background:#edf3ed;color:var(--pine);font-size:11px;font-weight:800;letter-spacing:1px;border-radius:99px;padding:6px 10px;margin-bottom:12px}
+.taskrow{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}.taskrow:last-child{border:0}.taskrow.used{opacity:.48}.taskrow.used .taskname{text-decoration:line-through}.taskid{font-weight:850;color:var(--pine);min-width:34px}.taskname{font-size:13px;line-height:1.45;flex:1}.price{font-size:11px;color:var(--muted);white-space:nowrap}
+.categoryblock{margin-top:16px}.categoryhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px}
+.notice{background:#fff5e3;border:1px solid #efdfbf;padding:12px;border-radius:12px;font-size:13px;line-height:1.5;margin:12px 0}
+.result{background:#edf6ef;border:1px solid #d5e8d9;border-radius:14px;padding:14px;margin:12px 0;color:#24563c;line-height:1.5}
+.small{font-size:12px;color:var(--muted);line-height:1.5}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#193f36;color:white;padding:12px 16px;border-radius:12px;box-shadow:var(--shadow);z-index:10;font-size:13px;max-width:90%;text-align:center}
+.spinner{width:44px;height:44px;border:4px solid #e8e4d9;border-top-color:var(--pine);border-radius:50%;animation:spin .8s linear infinite;margin:20px auto}@keyframes spin{to{transform:rotate(360deg)}}
+.center{text-align:center}.daypill{display:inline-block;background:#f7edda;color:#76551d;padding:6px 11px;border-radius:99px;font-size:12px;font-weight:800;margin-bottom:10px}
+footer{text-align:center;color:#8b958e;font-size:11px;padding:16px}
+dialog{border:0;border-radius:20px;max-width:440px;width:calc(100% - 28px);padding:22px;box-shadow:0 20px 70px #0004;color:var(--ink)}dialog::backdrop{background:#10231f99}dialog h2{margin-bottom:10px}
+@media(min-width:650px){.panel{padding:22px}.stats{gap:14px}.stat{padding:15px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="topline">❄ grudniowy projekt rozwoju ❄</div><h1>Małe rozmowy.<br>Większa swoboda.</h1><p>25 dni ćwiczenia kontaktu z ludźmi, rozmów i budowania zdrowych relacji. Bez presji na konkretny rezultat.</p></div></header>
+<main class="wrap">
+<div class="stats">
+ <div class="stat"><b id="points">105</b><span>PUNKTY</span></div>
+ <div class="stat"><b id="done">0</b><span>WYKONANE</span></div>
+ <div class="stat"><b id="missed">0</b><span>NIEWYKONANE</span></div>
+</div>
+<section class="panel" id="home">
+ <div class="daypill" id="dayLabel">3 GRUDNIA</div>
+ <h2 id="homeTitle">Zaczynamy spokojnie 🎄</h2>
+ <p class="sub" id="homeDesc">Każdy dzień to jedno wyzwanie. Najważniejsza jest praktyka, nie perfekcja.</p>
+ <div class="progress"><span id="dayProgress"></span></div>
+ <div class="actions">
+  <button class="primary" id="startBtn">Rozpocznij dzień</button>
+  <button class="secondary" id="statsBtn">Zobacz statystyki</button>
+ </div>
+ <p class="small" style="margin:12px 0 0">Stan aplikacji zapisuje się na tym urządzeniu. Nie odinstalowuj ani nie czyść danych przeglądarki, jeśli chcesz zachować postęp.</p>
+</section>
+<section class="panel hidden" id="flow"></section>
+<section class="panel hidden" id="taskPanel"></section>
+<section class="panel" id="catalog">
+ <h2>📜 Lista wyzwań</h2><p class="sub">Wszystkie zadania z kategorii A–F. Zadanie wykorzystane nie może zostać przydzielone ponownie.</p>
+ <div id="taskList"></div>
+</section>
+<section class="panel hidden" id="statsPanel">
+ <h2>📊 Twoje statystyki</h2><div id="statsContent"></div>
+ <button class="secondary" id="closeStats" style="width:100%;margin-top:12px">Wróć</button>
+</section>
+<footer>Świąteczny trening • 3–27 grudnia • Twoje tempo, Twoje zasady ✨</footer>
+</main>
+<dialog id="randomDialog">
+ <h2>🎲 Losowy przydział</h2>
+ <p>Uwaga! Wybierasz losowe zadanie i możesz mieć przypisane każde zadanie z listy – nawet najtrudniejsze. Czy się na to zgadzasz?</p>
+ <div class="actions"><button class="primary" id="confirmRandom">Tak, kontynuuj z losowym przydziałem</button><button class="secondary" id="cancelRandom">Nie – dziś wybiorę konkretne zadanie</button></div>
+</dialog>
+<div id="toast" class="toast hidden"></div>
+<script>
+const TASKS = {"A": ["Napisz kartkę świąteczną do swojej przyszłej dziewczyny. Niech będzie szczera, ciepła i naturalna.", "Wypisz 10 tematów, o których mógłbyś rozmawiać z dziewczyną podczas pierwszego spotkania.", "Napisz krótką wiadomość, w której zapraszasz koleżankę na wspólny spacer.", "Wypisz 5 cech charakteru, które chciałbyś rozwijać, aby być dobrym partnerem.", "Przygotuj 5 sposobów na rozpoczęcie rozmowy z osobą, której jeszcze dobrze nie znasz.", "Napisz przykładową odpowiedź na pytanie: „Co lubisz robić w wolnym czasie?” – tak, aby zachęcała do dalszej rozmowy.", "Wypisz 5 pytań, które pozwalają lepiej poznać drugiego człowieka, ale nie są zbyt osobiste.", "Napisz krótką wiadomość z podziękowaniem za miło spędzony czas.", "Przygotuj 3 komplementy dotyczące charakteru, zainteresowań lub umiejętności, a nie wyglądu.", "Napisz, jak wyobrażasz sobie zdrową, wzajemną relację. Wypisz 7 jej najważniejszych elementów.", "Przygotuj 3 odpowiedzi na sytuację, w której rozmowa na chwilę się urywa. Podtrzymaj ją naturalnie.", "Napisz krótką wiadomość, w której proponujesz wspólne wyjście na kawę, herbatę lub spacer – bez presji."], "B": ["Zapytaj nieznajomą osobę o godzinę.", "Zapytaj pracownika sklepu, gdzie znajdziesz konkretny produkt.", "Podziękuj komuś za drobną pomoc i nawiąż przy tym naturalny kontakt wzrokowy.", "Zapytaj sprzedawcę w piekarni, który wypiek poleca najbardziej.", "Poproś kogoś o polecenie ciekawego miejsca w okolicy.", "Zamień z pracownikiem sklepu dwa dodatkowe zdania poza samą transakcją.", "Zapytaj kogoś o drogę, jeśli rzeczywiście potrzebujesz wskazówki.", "Podczas zakupów zadaj jedno dodatkowe pytanie dotyczące produktu.", "Rozpocznij krótką rozmowę z kimś, kogo regularnie widujesz, ale dotychczas tylko mijaliście się bez słowa.", "Powiedz komuś szczery, niezobowiązujący komplement dotyczący np. pomocy lub uprzejmości.", "W trakcie rozmowy z nowo poznaną osobą postaraj się nie kończyć jej natychmiast po uzyskaniu odpowiedzi.", "Przeprowadź krótką, około dwuminutową rozmowę z osobą, której wcześniej nie znałeś."], "C": ["Przeprowadź rozmowę z AI, która odgrywa osobę poznaną na wspólnym wydarzeniu. Spróbuj naturalnie rozpocząć znajomość.", "Przećwicz rozmowę na czacie z koleżanką ze szkoły, z którą dotychczas niewiele rozmawialiście.", "Poproś AI o odegranie sytuacji, w której rozmówczyni odpowiada krótko. Podtrzymaj rozmowę bez zasypywania jej pytaniami.", "Przeprowadź rozmowę, w której opowiadasz o swoich zainteresowaniach, a AI zadaje Ci dodatkowe pytania.", "Przećwicz zaproszenie koleżanki na wspólny spacer po szkole.", "Odegraj rozmowę, w której koleżanka pyta Cię, jak minął dzień. Odpowiedz ciekawiej niż jednym zdaniem.", "Poproś AI o odegranie osoby o zupełnie innych zainteresowaniach niż Ty. Znajdźcie wspólny temat.", "Przećwicz rozmowę, podczas której pojawia się niezręczna cisza. Spróbuj naturalnie wrócić do rozmowy.", "Odegraj sytuację, w której rozmówczyni opowiada Ci o swoim hobby. Okaż autentyczne zainteresowanie.", "Przećwicz napisanie pierwszej wiadomości do osoby, z którą niedawno się poznałeś.", "Odegraj sytuację, w której koleżanka odmawia wspólnego wyjścia. Odpowiedz spokojnie i z szacunkiem.", "Przeprowadź z AI symulację 10-minutowej rozmowy na pierwszym spotkaniu. Poproś o ocenę naturalności, zainteresowania i słuchania."], "D": ["Jeśli podczas przerwy szkolnej ktoś stoi samotnie, przywitaj się i zapytaj, jak mija dzień – jeśli sytuacja jest naturalna.", "Jeśli dziewczyna z Twojego otoczenia wspomni o interesującym wydarzeniu, zapytaj ją o szczegóły.", "Jeśli ktoś opowiada Ci o swoim weekendzie, zadaj przynajmniej jedno pytanie uzupełniające.", "Jeśli spotkasz znajomą osobę poza szkołą, sam pierwszy powiedz jej „cześć”.", "Jeśli ktoś zapyta Cię o zainteresowania, opowiedz o jednym z nich przez przynajmniej minutę.", "Jeśli dziewczyna z Twojego otoczenia ma nowy przedmiot, książkę lub gadżet, zapytaj ją, skąd go ma.", "Jeśli podczas rozmowy pojawi się temat podróży, opowiedz o ulubionym wyjeździe i zapytaj rozmówcę o jego doświadczenia.", "Jeśli ktoś opowie Ci coś zabawnego, zareaguj naturalnie i spróbuj rozwinąć temat.", "Jeśli zauważysz, że ktoś ma podobne zainteresowania do Ciebie, spróbuj znaleźć jeden wspólny temat.", "Jeśli dziewczyna z Twojego otoczenia o coś zapyta, nie ograniczaj się do „tak” lub „nie” – dodaj coś od siebie.", "Jeśli rozmowa z kimś dobrze się układa, nie uciekaj z niej z obawy, że za chwilę zabraknie Ci tematów.", "Jeśli masz okazję dołączyć do grupowej rozmowy, w której uczestniczy również dziewczyna, włącz się naturalnie i przedstaw własną opinię."], "E": ["Uśmiechnij się naturalnie do 3 dziewczyn, z którymi mijasz się na co dzień, jeśli kontakt wzrokowy pojawi się samoczynnie.", "Powiedz „cześć” dziewczynie, z którą dotychczas wymieniałeś jedynie spojrzenia.", "Zadaj koleżance jedno niezobowiązujące pytanie dotyczące szkoły.", "Zapytaj dziewczynę z Twojego otoczenia, jak minął jej weekend.", "Zadaj koleżance inne, niezobowiązujące pytanie dotyczące szkoły – nie powtarzaj dokładnie poprzedniego.", "Rozpocznij krótką rozmowę z koleżanką na temat zbliżających się świąt.", "Jeśli masz okazję, usiądź podczas przerwy obok koleżanki i zamień z nią kilka zdań.", "Znajdź naturalną okazję, aby powiedzieć koleżance coś miłego, np. docenić jej pomysł, poczucie humoru lub pomoc.", "Jeśli masz już z jakąś dziewczyną dobry kontakt, zaproponuj jej wspólne, niezobowiązujące wyjście, np. spacer po szkole lub spotkanie w grupie."], "F": ["Zastanów się, co mógłbyś ulepszyć w codziennej rutynie, aby stać się lepszą wersją siebie.", "Przez 5 minut ćwicz mówienie na głos o swoim dniu, tak jakbyś opowiadał o nim nowo poznanej osobie.", "Wypisz 10 rzeczy, które możesz zaoferować drugiej osobie w zdrowej relacji.", "Zastanów się, jakie sytuacje związane z rozmowami z dziewczynami wywołują u Ciebie największy stres.", "Przećwicz przed lustrem naturalne przedstawienie się i opowiedzenie kilku zdań o sobie.", "Przez jeden dzień postaraj się nie analizować nadmiernie tego, jak jesteś odbierany przez innych.", "Wypisz 5 swoich zainteresowań, o których potrafisz opowiadać z prawdziwym entuzjazmem.", "Przez 10 minut ćwicz opowiadanie krótkiej historii ze swojego życia, dbając o płynność wypowiedzi.", "Zastanów się, jak reagujesz na krytykę, odmowę lub brak zainteresowania. Przygotuj zdrowe sposoby reagowania.", "Przez cały dzień zwracaj uwagę na mowę ciała: naturalną postawę, kontakt wzrokowy i spokojny sposób mówienia.", "Wypisz 5 rzeczy, które sprawiają, że jesteś interesującym rozmówcą – nie muszą być wyjątkowe ani imponujące.", "Na koniec dnia napisz krótkie podsumowanie: co zrobiłeś dobrze, czego się nauczyłeś i co chciałbyś poprawić jutro."]};
+const COST = {A:30,B:20,C:30,D:25,E:20,F:30};
+const NAMES = {A:"Zadania na kartce 📝",B:"Zadania praktyczne 🚶",C:"Czat z AI 🤖",D:"Zadania sytuacyjne 🎭",E:"Lekki kontakt z dziewczynami 🌷",F:"Ćwiczenia z samym sobą 🧠"};
+const IRONIES = [
+"Sprytna strategia: liczyć, że umiejętności społeczne same pobiorą aktualizację. Niestety, wersja bez praktyki ma ograniczone funkcje. 😉",
+"To wyzwanie nie uciekło. Po prostu dziś wygrała wymówka. Jutro możesz dać jej wolne i spróbować jeszcze raz.",
+"Kontakt z ludźmi nie działa jak zamówienie online — nie wystarczy dodać do koszyka. Dobrze, że jutro jest kolejna okazja. 😄",
+"Plan był ambitny, wykonanie zrobiło sobie dzień wolny. Bez dramatu: jedna nieudana próba nie przekreśla całego projektu.",
+"Jeśli czekasz na idealny moment, to uprzedzam: on nie ma jeszcze potwierdzonej daty przylotu. Czasem wystarczy zwykłe „cześć”.",
+"Wygląda na to, że dziś wygrał tryb obserwatora. A szkoda, bo rozmowa nie zacznie się od samego patrzenia. 😉",
+"Zadanie dostało dziś status „oczekuje na kontakt”. Niech jutro nie czeka już w kolejce!"
+];
+const $ = id => document.getElementById(id);
+const today = new Date();
+const yr = today.getFullYear();
+function getDayIndex(){ if(today.getMonth()!==11) return 0; return Math.max(0,Math.min(24,today.getDate()-3)); }
+const defaultState = {points:105, used:[], days:{}, currentIndex:getDayIndex(), started:{}, reviewDone:{}, history:[], lastIrony:-1};
+let state;
+try{state=JSON.parse(localStorage.getItem("grudnioweWyzwanieV1"))||structuredClone(defaultState)}catch(e){state=structuredClone(defaultState)}
+function save(){localStorage.setItem("grudnioweWyzwanieV1",JSON.stringify(state));renderStats();renderList();$("points").textContent=state.points;}
+function allTasks(){return Object.entries(TASKS).flatMap(([cat,arr])=>arr.map((text,i)=>({id:cat+(i+1),cat,text})));}
+function currentIndex(){return getDayIndex();}
+function dateName(i){return (i+3)+" grudnia";}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),2600)}
+function showHome(){ $("home").classList.remove("hidden");$("flow").classList.add("hidden");$("taskPanel").classList.add("hidden");$("statsPanel").classList.add("hidden"); }
+function renderHome(){
+ let i=currentIndex();$("dayLabel").textContent=dateName(i).toUpperCase();$("dayProgress").style.width=((i+1)/25*100)+"%";
+ const day=state.days[i];$("homeTitle").textContent=day?.task ? "Dzisiejsze wyzwanie czeka! 🎄" : "Czas na kolejny mały krok 🎄";
+ $("homeDesc").textContent=day?.task ? "Masz już przydzielone zadanie. Zobacz je i wróć do niego w ciągu dnia." : "Najpierw krótkie podsumowanie poprzedniego dnia, a potem wybierzesz lub wylosujesz zadanie.";
+ $("startBtn").textContent=day?.task?"Pokaż moje zadanie":"Rozpocznij dzień";
+ $("startBtn").onclick=()=>{if(day?.task)showTask();else beginDay()};
+ $("done").textContent=state.history.filter(x=>x.result==="yes").length;
+ $("missed").textContent=state.history.filter(x=>x.result==="no").length;
+}
+function beginDay(){
+ const i=currentIndex();
+ if(state.started[i]){showTask();return}
+ if(i===0 || !state.days[i-1]?.task){showPicker();return}
+ renderReview(0,{});
+}
+function renderReview(step,answers){
+ $("home").classList.add("hidden");$("taskPanel").classList.add("hidden");$("flow").classList.remove("hidden");
+ const prev=currentIndex()-1, prior=state.days[prev];
+ if(step===0){
+ $("flow").innerHTML=`<div class="daypill">PODSUMOWANIE • ${dateName(prev)}</div><h2>1. Czy wczorajsze wyzwanie się udało?</h2><p class="sub">Odpowiedz szczerze. To ma pomagać Ci zauważać postęp, a nie rozliczać Cię z bycia idealnym.</p>
+ ${choice("yes","Tak, wykonałem zadanie")}${choice("partial","Częściowo — zrobiłem próbę, ale nie do końca")}${choice("no","Nie, nie udało się") }
+ <button class="primary" id="nextReview">Dalej</button>`;
+ $("nextReview").onclick=()=>{let v=document.querySelector('input[name="result"]:checked');if(!v){toast("Wybierz jedną odpowiedź.");return}answers.result=v.value;renderReview(1,answers)};
+ }else if(step===1){
+ $("flow").innerHTML=`<div class="daypill">PODSUMOWANIE • ${dateName(prev)}</div><h2>2. Jak się po tym czułeś?</h2><p class="sub">Wybierz odpowiedź, która najlepiej opisuje Twoje odczucia.</p>
+ ${choice("good","Dobrze — jestem z siebie zadowolony")}${choice("proud","Dumnie — zrobiłem coś mimo stresu")}${choice("neutral","Neutralnie — po prostu kolejny krok")}${choice("nervous","Nerwowo lub niezręcznie")}${choice("disappointed","Trochę rozczarowany, ale chcę próbować dalej")}
+ <button class="primary" id="nextReview">Dalej</button>`;
+ $("nextReview").onclick=()=>{let v=document.querySelector('input[name="feeling"]:checked');if(!v){toast("Wybierz jedną odpowiedź.");return}answers.feeling=v.value;renderReview(2,answers)};
+ }else{
+ const t=prior.task;let summary=`Wczorajsze zadanie ${t.id} miało pomóc Ci ${purpose(t)}. Chodziło o ćwiczenie swobody w codziennym kontakcie, a nie o zrobienie na kimś wrażenia. Nawet mała próba daje Ci informację, co jest już łatwiejsze, a co warto jeszcze poćwiczyć.`;
+ let irony="";
+ if(answers.result!=="yes"){
+  let idx=(state.lastIrony+1)%IRONIES.length;state.lastIrony=idx;
+  irony=`<div class="notice"><b>Mała przytyczka dnia 😏</b><br>${IRONIES[idx]}<br><span class="small">Dotyczyło to wczorajszego zadania ${t.id}: ${escapeHtml(t.text)}</span></div>`;
+ }
+ $("flow").innerHTML=`<div class="daypill">PODSUMOWANIE • ${dateName(prev)}</div><h2>3. Co miało na celu wczorajsze wyzwanie?</h2><p style="line-height:1.65">${summary}</p>${irony}
+ <div class="result">${answers.result==="yes"?"🎉 Świetnie! Otrzymujesz 5 punktów za wykonanie zadania.":answers.result==="partial"?"Próba też ma znaczenie. Za częściowe wykonanie przyznajemy 0 punktów, ale zapisujemy Twoją refleksję.":"Dziś bez dodatkowych punktów. Nie kasuje to wcześniejszego postępu — jutro jest nowa okazja."}
+ </div><button class="primary" id="finishReview">Przejdź do zadania na dziś</button>`;
+ $("finishReview").onclick=()=>{
+  if(!state.reviewDone[prev]){
+   if(answers.result==="yes")state.points+=5;
+   state.history.push({day:prev,result:answers.result,feeling:answers.feeling});
+   state.reviewDone[prev]=true;
+  }
+  save();showPicker();
+ };
+ }
+}
+function choice(value,label){return `<div class="choice"><input type="radio" name="${value==="yes"||value==="partial"||value==="no"?"result":"feeling"}" value="${value}" id="c_${value}"><label for="c_${value}">${label}</label></div>`}
+function purpose(t){
+ const map={A:"przygotować słowa i pomysły, dzięki którym łatwiej będzie Ci rozmawiać",B:"przełamać niewielką barierę w codziennym kontakcie z ludźmi",C:"bezpiecznie przećwiczyć rozmowę i reakcje w różnych sytuacjach",D:"zauważać okazje do rozmowy i reagować bardziej spontanicznie",E:"budować swobodę w lekkich, codziennych kontaktach",F:"lepiej poznać siebie i rozwijać pewność w komunikacji"};
+ return map[t.cat]+".";
+}
+function showPicker(){
+ $("home").classList.add("hidden");$("flow").classList.add("hidden");$("taskPanel").classList.remove("hidden");
+ let i=currentIndex(), available=allTasks().filter(t=>!state.used.includes(t.id));
+ $("taskPanel").innerHTML=`<div class="daypill">${dateName(i).toUpperCase()}</div><h2>4. Zadanie na dziś 🎯</h2><p class="sub">Wybierz zadanie z kategorii A–F albo zdecyduj się na losowy przydział. Zadanie jest jednorazowe.</p>
+ <div class="notice">Masz <b>${state.points} pkt</b>. Losowanie jest bezpłatne. Zmiana już przydzielonego zadania kosztuje zawsze 35 pkt.</div>
+ <div class="actions"><button class="gold" id="randomBtn">🎲 Kontynuuj z losowym przydziałem — 0 pkt</button></div>
+ <div id="pickCategories"></div>`;
+ $("randomBtn").onclick=()=>$("randomDialog").showModal();
+ $("confirmRandom").onclick=()=>{$("randomDialog").close();assignRandom()};
+ $("cancelRandom").onclick=()=>$("randomDialog").close();
+ const cats=$("pickCategories");
+ for(const [cat,arr] of Object.entries(TASKS)){
+  const block=document.createElement("div");block.className="categoryblock";
+  block.innerHTML=`<div class="categoryhead"><h3>${NAMES[cat]}</h3><span class="price">${COST[cat]} pkt / zadanie</span></div>`;
+  arr.forEach((text,j)=>{
+   const id=cat+(j+1),used=state.used.includes(id);
+   const row=document.createElement("div");row.className="taskrow"+(used?" used":"");
+   row.innerHTML=`<span class="taskid">${id}</span><span class="taskname">${escapeHtml(text)}</span><button class="secondary" style="padding:7px 10px;font-size:11px;flex:0 0 auto" ${used?"disabled":""}>${used?"Użyte":COST[cat]+" pkt"}</button>`;
+   row.querySelector("button").onclick=()=>buyTask(id,COST[cat]);block.appendChild(row);
+  });cats.appendChild(block);
+ }
+}
+function assignRandom(){
+ let options=allTasks().filter(t=>!state.used.includes(t.id));
+ if(!options.length){toast("Wykorzystano już wszystkie zadania.");return}
+ const t=options[Math.floor(Math.random()*options.length)];
+ assign(t,"random",0);
+}
+function buyTask(id,cost){
+ if(state.points<cost){toast("Za mało punktów na to zadanie.");return}
+ const t=allTasks().find(x=>x.id===id);if(!t||state.used.includes(id))return;
+ state.points-=cost;assign(t,"bought",cost);
+}
+function assign(t,method,cost){
+ const i=currentIndex();state.used.push(t.id);state.days[i]={task:t,method,cost,changed:false};state.started[i]=true;save();
+ $("taskPanel").innerHTML=`<div class="center"><div class="spinner"></div><b>Przydzielamy Twoje wyzwanie…</b><p class="small">Losowanie i przygotowanie planszy</p></div>`;
+ setTimeout(()=>showTask(),6000);
+}
+function showTask(){
+ const i=currentIndex(),day=state.days[i];if(!day?.task){showPicker();return}
+ $("home").classList.add("hidden");$("flow").classList.add("hidden");$("taskPanel").classList.remove("hidden");
+ const t=day.task;
+ $("taskPanel").innerHTML=`<div class="center"><div class="daypill">${dateName(i).toUpperCase()}</div><div class="taskcode">${t.id}<span class="check"> ✓</span></div><div class="category">${NAMES[t.cat]}</div></div>
+ <p class="tasktext">${escapeHtml(t.text)}</p>
+ <div class="result"><b>Przydział potwierdzony.</b><br>${day.method==="random"?"Losowo — bez pobrania punktów.":"Wybrane samodzielnie — koszt: "+day.cost+" pkt."}<br>Wykonanie rozliczysz jutro rano. Za wykonanie otrzymasz 5 pkt.</div>
+ <div class="actions"><button class="primary" id="changeTask">Zmień zadanie — 35 pkt</button><button class="secondary" id="backHome">Wróć do ekranu dnia</button></div>
+ <p class="small" style="margin-top:12px">Po przydzieleniu zadanie jest oznaczone jako wykorzystane i nie pojawi się ponownie w losowaniu ani na liście dostępnych zadań.</p>`;
+ $("changeTask").disabled=state.points<35||allTasks().filter(x=>!state.used.includes(x.id)).length===0;
+ $("changeTask").onclick=()=>showReplacementPicker();
+ $("backHome").onclick=()=>{showHome();renderHome()};
+}
+function showReplacementPicker(){
+ const i=currentIndex(), avail=allTasks().filter(x=>!state.used.includes(x.id));
+ if(state.points<35){toast("Potrzebujesz 35 punktów, aby zmienić zadanie.");return}
+ if(!avail.length){toast("Nie ma już dostępnych zadań.");return}
+ $("taskPanel").innerHTML=`<div class="daypill">${dateName(i).toUpperCase()}</div><h2>Wybierz nowe zadanie</h2><p class="sub">Każda zmiana kosztuje 35 pkt. Wybierasz konkretną pozycję z dostępnej puli — nie ma drugiego darmowego losowania.</p><div class="notice">Koszt zmiany: <b>35 pkt</b> • Twoje saldo: <b>${state.points} pkt</b></div><div id="replacementList"></div><button class="secondary" id="cancelReplacement" style="width:100%;margin-top:12px">Wróć do obecnego zadania</button>`;
+ const root=$("replacementList");
+ for(const [cat,arr] of Object.entries(TASKS)){
+  const entries=arr.map((text,j)=>({id:cat+(j+1),cat,text})).filter(t=>!state.used.includes(t.id));
+  if(!entries.length)continue;
+  const block=document.createElement("div");block.className="categoryblock";
+  block.innerHTML=`<div class="categoryhead"><h3>${NAMES[cat]}</h3><span class="price">${entries.length} dostępnych</span></div>`;
+  entries.forEach(t=>{
+   const row=document.createElement("div");row.className="taskrow";
+   row.innerHTML=`<span class="taskid">${t.id}</span><span class="taskname">${escapeHtml(t.text)}</span><button class="secondary" style="padding:7px 10px;font-size:11px;flex:0 0 auto">35 pkt</button>`;
+   row.querySelector("button").onclick=()=>{
+    if(state.points<35){toast("Za mało punktów.");return}
+    state.points-=35;state.used.push(t.id);
+    state.days[i].task=t;state.days[i].method="change";state.days[i].cost=(state.days[i].cost||0)+35;state.days[i].changed=true;
+    save();$("taskPanel").innerHTML=`<div class="center"><div class="spinner"></div><b>Przygotowujemy nowe wyzwanie…</b><p class="small">Zmiana zadania • 35 punktów</p></div>`;
+    setTimeout(showTask,6000);
+   };
+   block.appendChild(row);
+  });root.appendChild(block);
+ }
+ $("cancelReplacement").onclick=showTask;
+}
+function renderList(){
+ const root=$("taskList");if(!root)return;root.innerHTML="";
+ for(const [cat,arr] of Object.entries(TASKS)){
+  const usedCount=arr.filter((_,i)=>state.used.includes(cat+(i+1))).length;
+  const block=document.createElement("div");block.className="categoryblock";
+  block.innerHTML=`<div class="categoryhead"><h3>${NAMES[cat]}</h3><span class="price">${usedCount}/${arr.length} wykorzystanych</span></div>`;
+  arr.forEach((text,i)=>{const id=cat+(i+1),used=state.used.includes(id);const row=document.createElement("div");row.className="taskrow"+(used?" used":"");row.innerHTML=`<span class="taskid">${id}</span><span class="taskname">${escapeHtml(text)}</span><span class="price">${used?"✓ użyte":"dostępne"}</span>`;block.appendChild(row)});root.appendChild(block);
+ }
+}
+function renderStats(){
+ $("points").textContent=state.points;
+ const yes=state.history.filter(x=>x.result==="yes").length,no=state.history.filter(x=>x.result==="no"||x.result==="partial").length;
+ $("done").textContent=yes;$("missed").textContent=no;
+ const total=yes+no,rate=total?Math.round(yes/total*100):0;
+ $("statsContent").innerHTML=`<div class="stats" style="margin:14px 0"><div class="stat"><b>${yes}</b><span>WYKONANE</span></div><div class="stat"><b>${no}</b><span>NIE W PEŁNI</span></div><div class="stat"><b>${rate}%</b><span>SKUTECZNOŚĆ</span></div></div>
+ <p class="sub">Przydzielone zadania: <b>${state.used.length}</b> z ${allTasks().length}. Pozostało: <b>${allTasks().length-state.used.length}</b>.</p>
+ <h3>Historia dni</h3>${state.history.length?state.history.slice().sort((a,b)=>a.day-b.day).map(x=>`<div class="taskrow"><span class="taskid">${x.day+3}.12</span><span class="taskname">${x.result==="yes"?"Wykonane":x.result==="partial"?"Częściowo":"Niewykonane"} • ${({good:"dobrze",proud:"dumnie",neutral:"neutralnie",nervous:"nerwowo",disappointed:"rozczarowanie"})[x.feeling]||""}</span><span>${x.result==="yes"?"＋5 pkt":"0 pkt"}</span></div>`).join(""):'<p class="small">Nie ma jeszcze rozliczonych dni. Pojawią się tutaj po porannym podsumowaniu.</p>'}`;
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("statsBtn").onclick=()=>{$("home").classList.add("hidden");$("statsPanel").classList.remove("hidden");renderStats()};
+$("closeStats").onclick=()=>{ $("statsPanel").classList.add("hidden");showHome();renderHome()};
+renderHome();renderStats();renderList();
+if ("serviceWorker" in navigator) { window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{})); }
+</script>
+</body></html>
